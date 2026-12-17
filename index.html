@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chalcedon Research Studio</title>
+<link rel="stylesheet" href="app/app.css?v=9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b2a4a'/%3E%3Cpath d='M16 6v20M9 12h14' stroke='%23c9a24a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">✠</span><div><b>Chalcedon Research Studio</b><small>Was Chalcedon Cyrillian? Truglia vs Agen &amp; Kakish · 1 Aug 2025</small></div></div>
+  <nav id="nav">
+    <button data-view="debate" class="on">Debate</button>
+    <button data-view="claims">Claims</button>
+    <button data-view="map">Argument map</button>
+    <button data-view="sources">Sources</button>
+    <button data-view="study">Study</button>
+    <button data-view="notebook">Notebook</button>
+    <button data-view="dashboard">Dashboard</button>
+    <button data-view="simulator">Debate practice</button>
+  </nav>
+  <button id="theme" class="ghost" title="Light / dark">◐</button>
+</header>
+
+<main>
+  <!-- DEBATE -->
+  <section id="v-debate" class="view on">
+    <div class="player-col">
+      <div class="videobox">
+        <div id="yt"></div>
+        <video id="video" controls preload="metadata" hidden></video>
+      </div>
+      <div class="small-text muted" id="vidsrc"></div>
+      <div class="controls">
+        <label>Speed <select id="rate"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>1.75</option><option>2</option></select></label>
+        <button id="setA" class="small">A</button><button id="setB" class="small">B</button><button id="clearAB" class="small ghost">Loop off</button>
+        <span id="abinfo" class="muted"></span>
+        <button id="bookmark" class="small">☆ Bookmark</button>
+        <button id="noteHere" class="small">✎ Note at this time</button>
+      </div>
+      <div class="chapters" id="chapters"></div>
+      <div class="bookmarks" id="bmlist"></div>
+    </div>
+    <div class="transcript-col">
+      <div class="tbar">
+        <input id="tsearch" type="search" placeholder="Search the transcript…">
+        <select id="tsource" title="Which transcript"><option value="whisper">Whisper (audio)</option><option value="captions">YouTube captions</option></select>
+        <label class="muted"><input type="checkbox" id="follow" checked> follow video</label>
+      </div>
+      <div id="tcount" class="muted small-text"></div>
+      <div id="transcript" class="transcript"></div>
+    </div>
+    <aside class="research-col">
+      <h3>Research panel <small class="muted" id="rpinfo"></small></h3>
+      <div id="research"></div>
+    </aside>
+  </section>
+
+  <!-- CLAIMS -->
+  <section id="v-claims" class="view">
+    <div class="filters">
+      <input id="csearch" type="search" placeholder="Search claims…">
+      <select id="cspeaker"><option value="">All speakers</option><option>Craig</option><option>Agen</option><option>Daniel</option></select>
+      <select id="cverdict"><option value="">All verdicts</option></select>
+      <select id="cmodule"><option value="">All modules</option></select>
+    </div>
+    <div id="claimlist" class="cards"></div>
+  </section>
+
+  <!-- ARGUMENT MAP -->
+  <section id="v-map" class="view">
+    <p class="intro">Each box is one step in the argument. Colours: <span class="tag t-proposition">proposition</span> <span class="tag t-premise">premise</span> <span class="tag t-counter">counter</span> <span class="tag t-rebuttal">rebuttal</span> <span class="tag t-concession">concession</span> <span class="tag t-question">open question</span>. The grey line is the independent assessment, not either side's view.</p>
+    <div id="argmap" class="argmap"></div>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="v-sources" class="view">
+    <div class="src-side">
+      <input id="ssearch" type="search" placeholder="Search texts (Greek: accents optional)…">
+      <div id="sresults"></div>
+      <h4>Stored texts</h4>
+      <div id="srclist"></div>
+      <h4>Catalogue <small class="muted">(cited or linked only)</small></h4>
+      <div id="catalogue"></div>
+    </div>
+    <div class="reader" id="reader"><p class="muted">Choose a text on the left.</p></div>
+  </section>
+
+  <!-- STUDY -->
+  <section id="v-study" class="view">
+    <div class="course" id="course"></div>
+    <div class="module" id="module"></div>
+  </section>
+
+  <!-- NOTEBOOK -->
+  <section id="v-notebook" class="view">
+    <div class="nb-tools">
+      <button id="nbNew">+ New note</button>
+      <button id="nbQ" class="ghost">+ Research question</button>
+      <input id="nbsearch" type="search" placeholder="Search notes and tags…">
+      <span class="spacer"></span>
+      <button id="exMd" class="ghost">Export Markdown</button>
+      <button id="exDoc" class="ghost">Export Word</button>
+      <button id="exPdf" class="ghost">Print / PDF</button>
+      <button id="backup" class="ghost">Back up</button>
+      <label class="btn ghost">Restore… <input type="file" id="restore" accept=".json" hidden></label>
+    </div>
+    <div id="notes" class="cards"></div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="v-dashboard" class="view"><div id="dash"></div></section>
+
+  <!-- SIMULATOR -->
+  <section id="v-simulator" class="view"><div id="sim"></div></section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<div id="print" class="print-only"></div>
+
+<script src="data/transcript.js"></script>
+<script src="data/claims.js"></script>
+<script src="data/library.js"></script>
+<script src="data/modules.js"></script>
+<script src="data/argmap.js"></script>
+<script src="data/prompts.js"></script>
+<script src="app/app.js?v=9"></script>
+</body>
+</html>
