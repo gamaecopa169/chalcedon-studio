@@ -61,7 +61,7 @@ const player = {
   time() { return this.mode === "local" ? video.currentTime : this.yt && this.yt.getCurrentTime ? this.yt.getCurrentTime() : 0; },
   seek(t) {
     if (this.mode === "local") { video.currentTime = t; video.play().catch(() => {}); }
-    else if (this.yt && this.yt.seekTo) { this.yt.seekTo(t, true); this.yt.playVideo(); }
+    else if (this.yt && this.yt.seekTo) { this.pending = t; this.yt.seekTo(t, true); this.yt.playVideo(); }
     setTimeout(tick, 300);
   },
   rate(r) { if (this.mode === "local") video.playbackRate = r; else if (this.yt && this.yt.setPlaybackRate) this.yt.setPlaybackRate(r); },
@@ -72,7 +72,14 @@ function useYouTube() {
   $("#vidsrc").innerHTML = `Video: <a href="https://www.youtube.com/watch?v=${YT_ID}" target="_blank" rel="noopener">Orthodox Christian Theology on YouTube</a>, embedded.`;
   window.onYouTubeIframeAPIReady = () => {
     player.yt = new YT.Player("yt", {videoId: YT_ID, playerVars: {rel: 0, playsinline: 1, modestbranding: 1},
-      events: {onReady: () => tick(), onStateChange: () => tick()}});
+      events: {onReady: () => tick(), onStateChange: e => {
+        // An advert can play first and swallow a jump: re-apply it once the debate itself is playing.
+        if (e.data === 1 && player.pending != null) {
+          if (Math.abs(player.yt.getCurrentTime() - player.pending) > 3) player.yt.seekTo(player.pending, true);
+          else player.pending = null;
+        }
+        tick();
+      }}});
   };
   const sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api";
   sc.onerror = () => $("#vidsrc").textContent = "The YouTube player could not load (are you offline?).";
@@ -135,6 +142,7 @@ $("#tsearch").oninput = renderTranscript;
 let lastNow = -1, lastClaimsKey = "";
 function tick() {
   const t = player.time();
+  if (player.pending != null && Math.abs(t - player.pending) < 3) player.pending = null;
   if (A != null && B != null && t >= B) player.seek(A);
   // current transcript passage
   let idx = -1;
