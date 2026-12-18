@@ -174,8 +174,8 @@ video.addEventListener("seeked", tick);
 function excerptHtml(s) {
   const txt = LIB.texts[s.source_id];
   const name = txt ? `${txt.author}, ${txt.work}` : s.source_id;
-  const o = s.excerpt_original ? `<div><div class="lab">Original (${esc(txt?.language || "")}, PG)</div><div class="greek">${esc(s.excerpt_original)}</div></div>` : "";
-  const e = s.excerpt_translation ? `<div><div class="lab">English (CC0 machine translation)</div>${esc(s.excerpt_translation)}</div>` : "";
+  const o = s.excerpt_original ? `<div><div class="lab">Original: ${esc(txt?.original?.heading || (txt?.language || "") + ", PG")}</div><div class="greek">${esc(s.excerpt_original)}</div></div>` : "";
+  const e = s.excerpt_translation ? `<div><div class="lab">English: ${esc(((txt?.translations || []).find(x => x.paras.some(p => p.includes(s.excerpt_translation))) || {}).label || "translation")}</div>${esc(s.excerpt_translation)}</div>` : "";
   return `<div class="excerpt ${o && e ? "" : "single"}">${o}${e}</div>
     <div class="small-text muted">${esc(name)} · ${esc(txt?.section_label || "McGuckin §")}${esc(s.section || "?")} · <a href="#" data-open="${esc(s.source_id)}" data-sec="${esc(s.section || "")}" data-find="${esc((s.excerpt_translation || s.excerpt_original || "").slice(0, 240))}">read it in context here</a>${txt?.source_url ? ` · <a href="${esc(txt.source_url)}" target="_blank" rel="noopener">online source ↗</a>` : ""}</div>`;
 }
@@ -267,7 +267,7 @@ function openText(id, sec, find) {
     Source: <a href="${esc(t.source_url)}" target="_blank" rel="noopener">${esc(t.source_url)}</a> (fetched ${esc(t.fetched)}).
     ${esc(t.translations_note || "For the published scholarly translations (McGuckin, Wickham, McEnerney), see the catalogue. They are cited, not copied.")}</div>
     <div class="tbar"><input type="search" id="rfind" placeholder="Find in this text (English or Greek)…"></div>
-    ${gsec ? "<h3>English and Greek, by section</h3>" : "<h3>English, by paragraph</h3>"}${paras}
+    ${gsec ? `<h3>English and ${esc(t.original.lang_name || "Greek")}, by section</h3>` : "<h3>English, by paragraph</h3>"}${paras}
     ${gsec || !t.original.text ? "" : `<h3>${esc(t.original.heading || "Greek (Migne, PG 77)")}</h3><div class="greekblock" id="greekblock">${esc(t.original.text)}</div>`}
     ${t.translations.slice(1).map(x => `<h3>${esc(x.label)}</h3><div class="small-text muted">${esc(x.kind)}. Licence: ${esc(x.licence)}.</div>${x.paras.map(p => `<div class="epara">${esc(p)}</div>`).join("")}`).join("")}`;
   $$("#reader button[data-save]").forEach(b => b.onclick = () => {
@@ -326,7 +326,7 @@ function renderCourse() {
 function renderModule() {
   const m = MODS.built[curMod], c = MODS.course.find(x => x.id === curMod);
   if (!m) {
-    $("#module").innerHTML = `<h2>${c ? c.n + ". " + esc(c.title) : "Choose a module"}</h2>` + (c ? `<p>Not built yet. Debate moments to start from (unchecked leads): ${c.leads.map(t => `<a href="#" data-t="${toSec(t)}">${t}</a>`).join(", ") || "none"}.</p>` : `<p class="muted">Built so far: modules 4 (the Twelve Anathemas), 5 (Formula of Reunion), 6 (Letters to Acacius and Eulogius), 7 (Letters to Succensus) and 10 (the Chalcedonian Definition). Pick one from the list.</p>`);
+    $("#module").innerHTML = `<h2>${c ? c.n + ". " + esc(c.title) : "Choose a module"}</h2>` + (c ? `<p>Not built yet. Debate moments to start from (unchecked leads): ${c.leads.map(t => `<a href="#" data-t="${toSec(t)}">${t}</a>`).join(", ") || "none"}.</p>` : `<p class="muted">Built so far: modules 4 (the Twelve Anathemas), 5 (Formula of Reunion), 6 (Letters to Acacius and Eulogius), 7 (Letters to Succensus), 9 (Leo's Tome) and 10 (the Chalcedonian Definition). Pick one from the list.</p>`);
     wireCards($("#module")); return;
   }
   const A = st.answers[m.id] || (st.answers[m.id] = {comp: [], ana: [], assign: ""});
