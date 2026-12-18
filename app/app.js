@@ -259,16 +259,17 @@ function openText(id, sec, find) {
   const usedG = new Set();
   const paras = groups.map(g => {
     const gk = gsec && gsec[g.k] && !usedG.has(g.k) ? (usedG.add(g.k), gsec[g.k]) : "";
-    return `<div class="par ${gsec ? "" : "single"}" data-sec="${esc(g.k)}"><div class="ecol">${g.idx.map(i => `<div class="epara" data-i="${i}">${map[i] && map[i] !== "title" ? `<div class="sec">${esc(t.section_label || "McGuckin §")} ${esc(map[i])}${t.pg_columns && t.pg_columns[map[i]] ? " · " + esc(t.pg_columns[map[i]]) : ""}</div>` : ""}${esc(tr.paras[i])} <button class="small ghost" data-save="${i}">Save quotation</button></div>`).join("")}</div>${gsec ? `<div class="greekblock">${esc(gk)}</div>` : ""}</div>`;
+    return `<div class="par ${gsec ? "" : "single"}" data-sec="${esc(g.k)}"><div class="ecol">${g.idx.map(i => `<div class="epara" data-i="${i}">${map[i] && map[i] !== "title" ? `<div class="sec">${esc((t.section_label || "McGuckin §").trim())} ${esc(map[i])}${t.pg_columns && t.pg_columns[map[i]] ? " · " + esc(t.pg_columns[map[i]]) : ""}</div>` : ""}${esc(tr.paras[i])} <button class="small ghost" data-save="${i}">Save quotation</button></div>`).join("")}</div>${gsec ? `<div class="greekblock">${esc(gk)}</div>` : ""}</div>`;
   }).join("");
   $("#reader").innerHTML = `<h2>${esc(t.author)}, ${esc(t.work)}</h2><div class="muted">${esc(t.date)} · ${esc(t.language)} · ${esc(t.status)}</div>
     <div class="prov"><b>Original:</b> ${esc(t.original.edition)}. ${esc(t.original.licence)}.<br>${esc(t.original.edition_note)} ${esc(t.original.sections_note || "")}<br>
     <b>English:</b> ${esc(tr.label)}. ${esc(tr.kind)}. Licence: ${esc(tr.licence)}.<br>${esc(t.sections_note || "")}<br>
     Source: <a href="${esc(t.source_url)}" target="_blank" rel="noopener">${esc(t.source_url)}</a> (fetched ${esc(t.fetched)}).
-    For the published scholarly translations (McGuckin, Wickham, McEnerney), see the catalogue. They are cited, not copied.</div>
+    ${esc(t.translations_note || "For the published scholarly translations (McGuckin, Wickham, McEnerney), see the catalogue. They are cited, not copied.")}</div>
     <div class="tbar"><input type="search" id="rfind" placeholder="Find in this text (English or Greek)…"></div>
     ${gsec ? "<h3>English and Greek, by section</h3>" : "<h3>English, by paragraph</h3>"}${paras}
-    ${gsec ? "" : `<h3>Greek (Migne, PG 77)</h3><div class="greekblock" id="greekblock">${esc(t.original.text)}</div>`}`;
+    ${gsec || !t.original.text ? "" : `<h3>${esc(t.original.heading || "Greek (Migne, PG 77)")}</h3><div class="greekblock" id="greekblock">${esc(t.original.text)}</div>`}
+    ${t.translations.slice(1).map(x => `<h3>${esc(x.label)}</h3><div class="small-text muted">${esc(x.kind)}. Licence: ${esc(x.licence)}.</div>${x.paras.map(p => `<div class="epara">${esc(p)}</div>`).join("")}`).join("")}`;
   $$("#reader button[data-save]").forEach(b => b.onclick = () => {
     const sel = String(getSelection()).trim();
     const i = +b.dataset.save, text = sel && tr.paras[i].includes(sel) ? sel : tr.paras[i];
@@ -325,7 +326,7 @@ function renderCourse() {
 function renderModule() {
   const m = MODS.built[curMod], c = MODS.course.find(x => x.id === curMod);
   if (!m) {
-    $("#module").innerHTML = `<h2>${c ? c.n + ". " + esc(c.title) : "Choose a module"}</h2>` + (c ? `<p>Not built yet. Debate moments to start from (unchecked leads): ${c.leads.map(t => `<a href="#" data-t="${toSec(t)}">${t}</a>`).join(", ") || "none"}.</p>` : `<p class="muted">Built so far: modules 5 (Formula of Reunion), 6 (Letters to Acacius and Eulogius) and 7 (Letters to Succensus). Pick one from the list.</p>`);
+    $("#module").innerHTML = `<h2>${c ? c.n + ". " + esc(c.title) : "Choose a module"}</h2>` + (c ? `<p>Not built yet. Debate moments to start from (unchecked leads): ${c.leads.map(t => `<a href="#" data-t="${toSec(t)}">${t}</a>`).join(", ") || "none"}.</p>` : `<p class="muted">Built so far: modules 5 (Formula of Reunion), 6 (Letters to Acacius and Eulogius), 7 (Letters to Succensus) and 10 (the Chalcedonian Definition). Pick one from the list.</p>`);
     wireCards($("#module")); return;
   }
   const A = st.answers[m.id] || (st.answers[m.id] = {comp: [], ana: [], assign: ""});
