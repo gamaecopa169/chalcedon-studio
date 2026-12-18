@@ -325,7 +325,7 @@ function renderCourse() {
 function renderModule() {
   const m = MODS.built[curMod], c = MODS.course.find(x => x.id === curMod);
   if (!m) {
-    $("#module").innerHTML = `<h2>${c ? c.n + ". " + esc(c.title) : "Choose a module"}</h2>` + (c ? `<p>Not built yet. Debate moments to start from (unchecked leads): ${c.leads.map(t => `<a href="#" data-t="${toSec(t)}">${t}</a>`).join(", ") || "none"}.</p>` : `<p class="muted">Built so far: module 6 (Letters to Acacius and Eulogius) and module 7 (Letters to Succensus). Pick one from the list.</p>`);
+    $("#module").innerHTML = `<h2>${c ? c.n + ". " + esc(c.title) : "Choose a module"}</h2>` + (c ? `<p>Not built yet. Debate moments to start from (unchecked leads): ${c.leads.map(t => `<a href="#" data-t="${toSec(t)}">${t}</a>`).join(", ") || "none"}.</p>` : `<p class="muted">Built so far: modules 5 (Formula of Reunion), 6 (Letters to Acacius and Eulogius) and 7 (Letters to Succensus). Pick one from the list.</p>`);
     wireCards($("#module")); return;
   }
   const A = st.answers[m.id] || (st.answers[m.id] = {comp: [], ana: [], assign: ""});
