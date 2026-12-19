@@ -326,7 +326,7 @@ function renderCourse() {
 function renderModule() {
   const m = MODS.built[curMod], c = MODS.course.find(x => x.id === curMod);
   if (!m) {
-    $("#module").innerHTML = `<h2>${c ? c.n + ". " + esc(c.title) : "Choose a module"}</h2>` + (c ? `<p>Not built yet. Debate moments to start from (unchecked leads): ${c.leads.map(t => `<a href="#" data-t="${toSec(t)}">${t}</a>`).join(", ") || "none"}.</p>` : `<p class="muted">Built so far: modules 4 (the Twelve Anathemas), 5 (Formula of Reunion), 6 (Letters to Acacius and Eulogius), 7 (Letters to Succensus), 8 (Eutyches and the councils of 448-449), 9 (Leo's Tome), 10 (the Chalcedonian Definition), 11 (Theodoret and Ibas), 12 (Ambrose, Proclus and Theodotus), 13 (Dioscorus, Timothy and Severus) and 14 (Constantinople II). Pick one from the list.</p>`);
+    $("#module").innerHTML = `<h2>${c ? c.n + ". " + esc(c.title) : "Choose a module"}</h2>` + (c ? `<p>Not built yet. Debate moments to start from (unchecked leads): ${c.leads.map(t => `<a href="#" data-t="${toSec(t)}">${t}</a>`).join(", ") || "none"}.</p>` : `<p class="muted">Built so far: modules 3 (Cyril and Ephesus), 4 (the Twelve Anathemas), 5 (Formula of Reunion), 6 (Letters to Acacius and Eulogius), 7 (Letters to Succensus), 8 (Eutyches and the councils of 448-449), 9 (Leo's Tome), 10 (the Chalcedonian Definition), 11 (Theodoret and Ibas), 12 (Ambrose, Proclus and Theodotus), 13 (Dioscorus, Timothy and Severus) and 14 (Constantinople II). Pick one from the list.</p>`);
     wireCards($("#module")); return;
   }
   const A = st.answers[m.id] || (st.answers[m.id] = {comp: [], ana: [], assign: ""});
