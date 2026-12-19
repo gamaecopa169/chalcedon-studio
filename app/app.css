@@ -113,7 +113,7 @@ mark{background:#ffe27a;color:inherit;border-radius:2px}
 .par .sec{font-size:12px;color:var(--gold);font-weight:700}
 .par.flash{background:var(--hl)}
 @media (max-width:900px){.par{grid-template-columns:1fr}}
-.greekblock{font-family:var(--greek);font-size:16.5px;line-height:1.7}
+.greekblock{font-family:var(--greek);font-size:16.5px;line-height:1.7;white-space:pre-line}
 .sres{font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 7px;cursor:pointer}
 
 #v-study.on{display:grid;grid-template-columns:260px 1fr;gap:14px}
